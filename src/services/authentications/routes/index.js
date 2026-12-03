@@ -10,7 +10,7 @@ import {
 const router = Router();
 
 router.post('/authentications', validate(postAuthenticationPayloadSchema), login);
-router.put('/authentications/refresh-token', validate(putAuthenticationPayloadSchema), refreshToken);
+router.put('/authentications', validate(putAuthenticationPayloadSchema), refreshToken);
 router.delete('/authentications', validate(deleteAuthenticationPayloadSchema), logout);
 
 export default router;

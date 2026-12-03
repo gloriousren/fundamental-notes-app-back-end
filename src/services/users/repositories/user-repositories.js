@@ -1,10 +1,11 @@
-import { Pool } from 'pg';
+import pg from 'pg';
+const { Pool } = pg;
 import { nanoid } from 'nanoid';
 import bcrypt from 'bcrypt';
 
 class UserRepositories {
     constructor() {
-    this.pool = new Pool();
+    this._pool = new Pool();
 }
 
 async createUser({ username, password, fullname }) {
@@ -76,5 +77,5 @@ async verifyUserCredential(username, password) {
 
 }
 
-export default UserRepositories;
+export default new UserRepositories();
 

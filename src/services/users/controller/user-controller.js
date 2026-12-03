@@ -34,7 +34,18 @@ export const getUserById = async (req, res, next) => {
     return next(new NotFoundError('User tidak ditemukan'));
   }
  
-  return response(res, 200, 'User berhasil ditampilkan', user);
+  return response(res, 200, 'User berhasil ditampilkan', {
+      id: user.id,
+      username: user.username,
+      fullname: user.fullname,
+      created_at: user.created_at,
+      updated_at: user.updated_at,
+      user: {
+        id: user.id,
+        username: user.username,
+        fullname: user.fullname,
+    },
+  });
 }; 
 
 export const getUsersByUsername = async (req, res, next) => {
